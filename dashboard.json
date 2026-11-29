@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-11-28T13:31:19+00:00",
+  "generated_at": "2026-11-29T13:44:05+00:00",
   "repo": "nimmsel23/habits-dev",
   "meta": {
    "name": "habits-dev",
    "description": "VOS Habits PWA",
    "html_url": "https://github.com/nimmsel23/habits-dev",
-   "pushed_at": "2026-11-28T10:47:58Z",
+   "pushed_at": "2026-11-28T13:31:26Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://nimmsel23.github.io/habits-dev/"
@@ -152,10 +152,6 @@
   ],
   "activity": [
    {
-    "day": "2026-11-08",
-    "n": 0
-   },
-   {
     "day": "2026-11-09",
     "n": 17
    },
@@ -234,17 +230,41 @@
    {
     "day": "2026-11-28",
     "n": 0
+   },
+   {
+    "day": "2026-11-29",
+    "n": 0
    }
   ],
   "workflows": [
    {
     "name": "Auto-Promote dev -> master (Check (Habits))",
     "branch": "master",
-    "event": "workflow_run",
+    "event": "schedule",
     "status": "completed",
-    "conclusion": "skipped",
-    "created_at": "2026-11-28T10:48:49Z",
-    "url": "https://github.com/nimmsel23/habits-dev/actions/runs/46136926593",
+    "conclusion": "failure",
+    "created_at": "2026-11-29T13:17:13Z",
+    "url": "https://github.com/nimmsel23/habits-dev/actions/runs/46266644834",
+    "sha": "d78df58"
+   },
+   {
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T12:03:26Z",
+    "url": "https://github.com/nimmsel23/habits-dev/actions/runs/46260277168",
+    "sha": "d78df58"
+   },
+   {
+    "name": "CI-Heilung (rote Läufe wiederholen)",
+    "branch": "master",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-29T07:15:16Z",
+    "url": "https://github.com/nimmsel23/habits-dev/actions/runs/46237138151",
     "sha": "d78df58"
    },
    {
@@ -268,26 +288,6 @@
     "sha": "b0ceae5"
    },
    {
-    "name": "CI-Heilung (rote Läufe wiederholen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-28T10:17:07Z",
-    "url": "https://github.com/nimmsel23/habits-dev/actions/runs/46134439841",
-    "sha": "d78df58"
-   },
-   {
-    "name": "Org-Bot (PR anlegen & mergen)",
-    "branch": "master",
-    "event": "schedule",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-28T05:01:02Z",
-    "url": "https://github.com/nimmsel23/habits-dev/actions/runs/46110154484",
-    "sha": "d78df58"
-   },
-   {
     "name": "Live Deploy (Habits master)",
     "branch": "master",
     "event": "workflow_dispatch",
@@ -298,7 +298,19 @@
     "sha": "d78df58"
    }
   ],
-  "issues": [],
+  "issues": [
+   {
+    "number": 19,
+    "title": "Dashboard-Lage: rot",
+    "created_at": "2026-11-28T13:31:25Z",
+    "updated_at": "2026-11-28T13:31:25Z",
+    "labels": [
+     "dashboard"
+    ],
+    "url": "https://github.com/nimmsel23/habits-dev/issues/19",
+    "author": "github-actions[bot]"
+   }
+  ],
   "pulls": [],
   "live_sites": [
    "https://habit-vos.web.app"
@@ -307,6 +319,12 @@
  "assessment": {
   "status": "red",
   "signals": [
+   {
+    "level": "red",
+    "key": "ci:Auto-Promote dev -> master (Check (Habits)):master",
+    "text": "„Auto-Promote dev -> master (Check (Habits))“ auf master ist rot (failure, d78df58)",
+    "url": "https://github.com/nimmsel23/habits-dev/actions/runs/46266644834"
+   },
    {
     "level": "red",
     "key": "ci:Auto-Promote dev -> master (Check (Habits)):dev",
@@ -322,7 +340,7 @@
    {
     "level": "yellow",
     "key": "promote",
-    "text": "2 Commit(s) auf dev seit 6.8 Tagen nicht auf master promotet"
+    "text": "2 Commit(s) auf dev seit 7.8 Tagen nicht auf master promotet"
    }
   ],
   "ai": null,
