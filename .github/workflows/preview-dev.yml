@@ -45,7 +45,10 @@ jobs:
         run: |
           git config --global url."https://x-access-token:${{ github.token }}@github.com/".insteadOf "git@github.com:"
           git submodule sync
-          git submodule update --init --recursive
+          # Nicht --recursive über das ganze Meta-Repo: journal-app zieht private
+          # aos-* Repos, die dieser Preview-Build nicht braucht und die der Token nicht sieht.
+          git submodule update --init
+          git submodule update --init --recursive habit-app plan-app
 
       - name: habits-dev auf den ausgelösten Commit setzen
         run: |
