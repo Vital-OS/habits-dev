@@ -1,4 +1,4 @@
 [submodule "journal"]
 	path = journal
-	url = https://github.com/nimmsel23/journal-dev.git
+	url = https://github.com/Vital-OS/journal-dev.git
 	branch = dev
