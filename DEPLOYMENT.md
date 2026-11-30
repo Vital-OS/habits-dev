@@ -18,8 +18,8 @@ Lockfile kann weiterverwendet werden, da Habits keine neuen Paketabhängigkeiten
 Journal bewusst auf einen neueren veröffentlichten Stand aktualisieren:
 
 ```sh
-git -C journal fetch origin dev
-git -C journal checkout --detach origin/dev
+git -C journal fetch origin master
+git -C journal checkout --detach origin/master
 pnpm --dir journal install --frozen-lockfile --ignore-scripts
 npm run build:firebase
 node scripts/check-journal-build.mjs dist-firebase
@@ -27,7 +27,7 @@ git add journal
 git commit -m "chore(journal): update embedded snapshot"
 ```
 
-Bei Änderungen an der Journal-Quelle zuerst den Journal-Commit auf `origin/dev`
+Bei Änderungen an der Journal-Quelle zuerst den Journal-Commit auf `origin/master`
 veröffentlichen, danach Habits mit dem aktualisierten Gitlink veröffentlichen.
 Ein nur lokal existierender Journal-Commit kann von CI nicht geladen werden.
 
@@ -44,8 +44,8 @@ npm run deploy:vos
 
 Der Befehl nutzt den vorhandenen `vos-release habits --yes`-Ablauf:
 
-1. `habits-dev/dev` nach `origin/dev` pushen.
-2. In `vitalos/habit-app` den Branch `vitalos` aktualisieren und `origin/dev` hineinmergen.
+1. Änderungen per PR gegen `master` von `habits-dev` (nicht mehr nach `origin/dev`).
+2. In `vitalos/habit-app` den Branch `vitalos` aktualisieren und `origin/master` hineinmergen.
 3. Den Branch `vitalos` pushen.
 4. Im VitalOS-Hauptrepository den `habit-app`-Verweis committen und `master` pushen.
    Dieser Push startet das CI-Deployment.

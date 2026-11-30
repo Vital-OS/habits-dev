@@ -1,8 +1,9 @@
 # FROZEN (Owner 2026-11-07): Pflege an der Quelle
 #   habits → journal-dev (apps/habits)
 #   learn  → fitness-dev
-# Dieses Repo ist kein aktives Dev-Ziel mehr. Push-CI aus; nur workflow_dispatch.
-# Preview-Deploy für Habits: dev-Push → 24h-Channel "dev", PR → eigener PR-Channel.
+# Dieses Repo ist kein aktives Dev-Ziel mehr.
+# Preview-Deploy für Habits: PR gegen master → eigener PR-Kanal.
+# Der feste Kanal "dev" entfällt (trunk-basiert, 30.11.2026).
 #
 # Warum vitalos-Checkout: Die Vite-Configs aliassen Nachbar-Repos
 # (Cross-Repo-Imports) — ein nackter Checkout dieses Repos kann nie bauen.
@@ -10,7 +11,7 @@
 # DIESES Submodule auf den gerade gepushten Commit gesetzt und nur dieser
 # Workspace gebaut.
 
-name: Preview (Habits dev)
+name: Preview (Habits)
 
 on:
   workflow_dispatch:
@@ -19,6 +20,8 @@ on:
         description: 'Nur manuell — Repo ist eingefroren'
         required: false
         default: 'frozen'
+  pull_request:
+    branches: [master]
 jobs:
   preview:
     runs-on: ubuntu-latest
@@ -30,7 +33,7 @@ jobs:
       - name: Checkout vitalos (Meta-Repo, liefert Nachbar-Repos)
         uses: actions/checkout@v4
         with:
-          repository: nimmsel23/vitalos
+          repository: Vital-OS/vitalos
           ref: master
 
       - name: Private Skills submodule access
@@ -85,6 +88,7 @@ jobs:
         run: node habit-app/scripts/check-journal-build.mjs habit-app/dist-firebase
 
       - name: Deploy Preview Channel
+        if: github.event_name == 'pull_request'
         id: firebase_deploy
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
@@ -92,19 +96,4 @@ jobs:
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_FITNESS_AOS || secrets.FIREBASE_SERVICE_ACCOUNT }}
           projectId: fitness-aos
           entryPoint: habit-app
-          channelId: ${{ github.event_name != 'pull_request' && 'dev' || '' }}
           expires: 24h
-
-      - name: Telegram-Link senden
-        if: success()
-        uses: appleboy/telegram-action@master
-        with:
-          to: ${{ secrets.TELEGRAM_TO }}
-          token: ${{ secrets.TELEGRAM_TOKEN }}
-          message: |
-            🚀 Preview für Habits (${{ github.event_name == 'pull_request' && format('PR #{0}', github.event.pull_request.number) || 'dev' }}) gebaut!
-
-            🔗 ${{ steps.firebase_deploy.outputs.details_url }}
-            ⏱️ Gültig 24h.
-
-            Commit: ${{ github.event.pull_request.title || github.event.head_commit.message }}
