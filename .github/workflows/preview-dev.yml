@@ -95,6 +95,23 @@ jobs:
         working-directory: fitness-app
         run: pnpm run build:exercise-data && pnpm run build:coaching-notes
 
+      - name: App-Token für nimmsel23/backend
+        id: backend-token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ vars.ORG_BOT_APP_ID }}
+          private-key: ${{ secrets.ORG_BOT_PRIVATE_KEY }}
+          owner: nimmsel23
+          repositories: backend
+
+      - name: Checkout backend (fuel shared SOT)
+        uses: actions/checkout@v4
+        with:
+          repository: nimmsel23/backend
+          ref: dev
+          path: backend
+          token: ${{ steps.backend-token.outputs.token }}
+
       - name: Firebase config bereitstellen (habit-app/firebase.config.js ist gitignored)
         run: |
           if [ -n "$FIREBASE_CONFIG" ]; then
