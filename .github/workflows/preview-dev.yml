@@ -103,6 +103,7 @@ jobs:
           private-key: ${{ secrets.ORG_BOT_PRIVATE_KEY }}
           owner: nimmsel23
           repositories: backend
+          permission-contents: read
 
       - name: Checkout backend (fuel shared SOT)
         uses: actions/checkout@v4
@@ -111,6 +112,7 @@ jobs:
           ref: dev
           path: backend
           token: ${{ steps.backend-token.outputs.token }}
+          persist-credentials: false
 
       - name: Firebase config bereitstellen (habit-app/firebase.config.js ist gitignored)
         run: |
