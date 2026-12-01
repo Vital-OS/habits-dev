@@ -1,12 +1,12 @@
 {
  "evidence": {
-  "generated_at": "2026-11-30T16:04:04+00:00",
+  "generated_at": "2026-12-01T02:21:36+00:00",
   "repo": "Vital-OS/habits-dev",
   "meta": {
    "name": "habits-dev",
    "description": "VOS Habits PWA",
    "html_url": "https://github.com/Vital-OS/habits-dev",
-   "pushed_at": "2026-11-30T02:38:48Z",
+   "pushed_at": "2026-12-01T02:21:16Z",
    "default_branch": "master",
    "visibility": "public",
    "pages_url": "https://vital-os.github.io/habits-dev/"
@@ -18,17 +18,23 @@
   "branches": {
    "main": "master",
    "has_dev": true,
-   "dev_behind": 0,
+   "dev_behind": 1,
    "dev_ahead": 3,
    "oldest_unpromoted": "2026-11-21T19:31:17+01:00",
    "dev_head": "678267a 2026-11-30T03:38:45+01:00",
-   "master_head": "d78df58 2026-11-24T10:39:23+01:00"
+   "master_head": "b7579fa 2026-12-01T02:21:13Z"
   },
   "work": {
    "branch": "master",
-   "sha": "d78df589065289e0fbbb6bf77404cbfb61cda4cc"
+   "sha": "b7579fab56b1d08cbb0808976737e332d804a429"
   },
   "commits": [
+   {
+    "sha": "b7579fa",
+    "date": "2026-12-01T02:21:13Z",
+    "author": "vitalos-org-bot[bot]",
+    "subject": "ci: trunk-basiert auf master (#21)"
+   },
    {
     "sha": "d78df58",
     "date": "2026-11-24T10:39:23+01:00",
@@ -142,19 +148,9 @@
     "date": "2026-11-16T11:33:29Z",
     "author": "Cursor Agent",
     "subject": "dashboard: Check und Dashboard auf dev starten"
-   },
-   {
-    "sha": "5e2929d",
-    "date": "2026-11-16T11:26:36Z",
-    "author": "Cursor Agent",
-    "subject": "dashboard: master-Push baut ebenfalls dev"
    }
   ],
   "activity": [
-   {
-    "day": "2026-11-10",
-    "n": 0
-   },
    {
     "day": "2026-11-11",
     "n": 1
@@ -234,28 +230,82 @@
    {
     "day": "2026-11-30",
     "n": 0
+   },
+   {
+    "day": "2026-12-01",
+    "n": 1
    }
   ],
   "workflows": [
    {
-    "name": "Auto-Promote dev -> master (Check (Habits))",
-    "branch": "master",
-    "event": "schedule",
+    "name": "Org-Bot (PR anlegen & mergen)",
+    "branch": "codex/trunk-based",
+    "event": "pull_request_target",
     "status": "completed",
-    "conclusion": "failure",
-    "created_at": "2026-11-30T13:27:33Z",
-    "url": "https://github.com/Vital-OS/habits-dev/actions/runs/46428598871",
-    "sha": "d78df58"
+    "conclusion": "success",
+    "created_at": "2026-12-01T02:21:21Z",
+    "url": "https://github.com/Vital-OS/habits-dev/actions/runs/46560433813",
+    "sha": "fb1052d"
    },
    {
     "name": "Org-Bot (PR anlegen & mergen)",
     "branch": "master",
-    "event": "schedule",
+    "event": "check_suite",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-01T02:21:21Z",
+    "url": "https://github.com/Vital-OS/habits-dev/actions/runs/46560433582",
+    "sha": "b7579fa"
+   },
+   {
+    "name": "Check (Habits)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-01T02:21:17Z",
+    "url": "https://github.com/Vital-OS/habits-dev/actions/runs/46560426577",
+    "sha": "b7579fa"
+   },
+   {
+    "name": "Live Deploy (Habits master)",
+    "branch": "master",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-01T02:21:17Z",
+    "url": "https://github.com/Vital-OS/habits-dev/actions/runs/46560426533",
+    "sha": "b7579fa"
+   },
+   {
+    "name": "Auto-Promote dev -> master (Check (Habits))",
+    "branch": "master",
+    "event": "workflow_run",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-11-30T21:54:05Z",
+    "url": "https://github.com/Vital-OS/habits-dev/actions/runs/46521531000",
+    "sha": "d78df58"
+   },
+   {
+    "name": "Preview (Habits)",
+    "branch": "codex/trunk-based",
+    "event": "pull_request",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-11-30T11:51:35Z",
-    "url": "https://github.com/Vital-OS/habits-dev/actions/runs/46413139599",
-    "sha": "d78df58"
+    "created_at": "2026-11-30T21:52:49Z",
+    "url": "https://github.com/Vital-OS/habits-dev/actions/runs/46521318044",
+    "sha": "fb1052d"
+   },
+   {
+    "name": "Check (Habits)",
+    "branch": "codex/trunk-based",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-30T21:52:48Z",
+    "url": "https://github.com/Vital-OS/habits-dev/actions/runs/46521317876",
+    "sha": "fb1052d"
    },
    {
     "name": "CI-Heilung (rote Läufe wiederholen)",
@@ -263,8 +313,8 @@
     "event": "schedule",
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-11-30T04:10:18Z",
-    "url": "https://github.com/Vital-OS/habits-dev/actions/runs/46351533169",
+    "created_at": "2026-11-30T16:09:58Z",
+    "url": "https://github.com/Vital-OS/habits-dev/actions/runs/46458688000",
     "sha": "d78df58"
    },
    {
@@ -306,16 +356,6 @@
     "created_at": "2026-11-29T14:09:39Z",
     "url": "https://github.com/Vital-OS/habits-dev/actions/runs/46271278590",
     "sha": "b1156ef"
-   },
-   {
-    "name": "Live Deploy (Habits master)",
-    "branch": "master",
-    "event": "workflow_dispatch",
-    "status": "completed",
-    "conclusion": "success",
-    "created_at": "2026-11-24T09:41:26Z",
-    "url": "https://github.com/Vital-OS/habits-dev/actions/runs/45367570992",
-    "sha": "d78df58"
    }
   ],
   "issues": [
@@ -323,7 +363,7 @@
     "number": 19,
     "title": "Dashboard-Lage: rot",
     "created_at": "2026-11-28T13:31:25Z",
-    "updated_at": "2026-11-29T13:44:12Z",
+    "updated_at": "2026-11-30T16:04:08Z",
     "labels": [
      "dashboard"
     ],
@@ -354,12 +394,6 @@
   "signals": [
    {
     "level": "red",
-    "key": "ci:Auto-Promote dev -> master (Check (Habits)):master",
-    "text": "„Auto-Promote dev -> master (Check (Habits))“ auf master ist rot (failure, d78df58)",
-    "url": "https://github.com/Vital-OS/habits-dev/actions/runs/46428598871"
-   },
-   {
-    "level": "red",
     "key": "ci:Check (Habits):dev",
     "text": "„Check (Habits)“ auf dev ist rot (failure, 678267a)",
     "url": "https://github.com/Vital-OS/habits-dev/actions/runs/46342164806"
@@ -371,9 +405,9 @@
     "url": "https://github.com/Vital-OS/habits-dev/actions/runs/46342164696"
    },
    {
-    "level": "yellow",
-    "key": "promote",
-    "text": "3 Commit(s) auf dev seit 8.9 Tagen nicht auf master promotet"
+    "level": "red",
+    "key": "diverged",
+    "text": "dev und master sind auseinandergelaufen (3 vor, 1 hinter) — Auto-Promote kann nicht vorspulen"
    }
   ],
   "ai": null,
