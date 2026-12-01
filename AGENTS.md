@@ -7,17 +7,18 @@ Neue Änderungen gehören nach `~/dev/journal-dev` (`apps/habits` und gemeinsame
 <!-- release-weg:start -->
 ## Release-Weg und Branches (Habits)
 
-Stand 2026-11-09. Ausführlich: `~/vitalos/docs/DEPLOYMENT.md`.
+Stand 2026-11-30. Trunk-basiert (Entscheid `org/DECISIONS/2026-11-30-trunk-based-dev-repos.md`, vos#187).
 
-**dev → master** (+ Shell-Pin auf `origin/master`)
+**master** ist der einzige Hauptbranch (+ Shell-Pin auf `origin/master`).
 
 | Branch | Rolle | Lokal |
 |---|---|---|
-| `dev` | Edits und Previews (Preview-Channel `dev`, PR-Channel je PR) | ja — dieser Klon steht fest auf `dev` |
-| `master` | **Standalone-Prod** (eigene Hosting-Site (siehe `firebase.json`/`.firebaserc`)); deployt nur per CI (`Live Deploy (Habits master)`) | nein, lokal nicht nötig |
+| `master` | Einziger Hauptbranch und Standalone-Prod (siehe `firebase.json`/`.firebaserc`). PRs direkt dagegen. Push startet Check und `Live Deploy (Habits master)`. | — |
+| `codex/` `vibe/` `claude/` `research/` `orch/` | Agenten-Arbeit. PR gegen `master`. Der Org-Bot mergt bei grünen Checks. | ja |
+| `dev` | Liegt noch remote. Nicht benutzen, nicht löschen, nicht neu anlegen. | nein |
 | `vitalos` | **Legacy** (darf remote noch existieren) — kein Pin-Ziel mehr | nicht für Shell nutzen |
 
-- Release (automatisch): `dev` committen und pushen. Nach grünem Check promotet `automerge.yml` nach `master` und startet den Live-Deploy. Direkte Pushes auf `master` vermeiden; Hotfixes über `dev`.
+- Release: PR gegen `master`. Kein Promote `dev → master` (`automerge.yml` liegt still). Preview nur noch als PR-Kanal.
 - Shell: `vos-release` / `vos-ship` pinnt `origin/master` (detached im `*-app`) und bumpt den Meta-Pointer → `deploy-shell.yml`. Vorher `vos-overview`.
 - `.gitmodules` im Meta-Repo: `branch = master`. Kein Auto-Vorspulen eines App-Branches `vitalos` mehr.
 - Parallel-Branches/Worktrees nur mit Owner-Ausnahme.

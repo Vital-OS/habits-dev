@@ -1,9 +1,10 @@
 # FROZEN (Owner 2026-11-07): keine Feature-Arbeit hier.
 #   habits → journal-dev (apps/habits)
 #   learn  → fitness-dev
-# Check läuft wieder bei Push auf dev und bei PRs. Ohne diesen Push-Check
-# fast-forwardet Auto-Promote nicht (Branch-Schutz verlangt den Check des Push).
-# Check für Habits: Build auf jedem PR/dev-Push, ohne Deploy und ohne Firebase-Secrets.
+# Check läuft auf jedem PR gegen master und auf jedem Push auf master.
+# Ohne den Push-Check findet auto-shell-pins in Vital-OS/vitalos keinen grünen
+# master-Commit. Kein dev-Trigger mehr (trunk-basiert, 30.11.2026).
+# Check für Habits: Build ohne Deploy und ohne Firebase-Secrets.
 #
 # Gleicher Aufbau wie preview-dev.yml (Meta-Repo vitalos liefert die Nachbar-Repos, dieses
 # Submodul wird auf den geprüften Commit gesetzt), aber ohne Pfadfilter und ohne Preview
@@ -19,9 +20,9 @@ on:
         required: false
         default: 'manual'
   push:
-    branches: [dev]
+    branches: [master]
   pull_request:
-    branches: [master, dev]
+    branches: [master]
 concurrency:
   group: check-${{ github.ref }}
   cancel-in-progress: true
@@ -37,7 +38,7 @@ jobs:
       - name: Checkout vitalos (Meta-Repo, liefert Nachbar-Repos)
         uses: actions/checkout@v4
         with:
-          repository: nimmsel23/vitalos
+          repository: Vital-OS/vitalos
           ref: master
 
       - name: Private Skills submodule access
@@ -115,13 +116,24 @@ jobs:
         working-directory: fitness-app
         run: pnpm run build:exercise-data && pnpm run build:coaching-notes
 
+      - name: App-Token für nimmsel23/backend
+        id: backend-token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ vars.ORG_BOT_APP_ID }}
+          private-key: ${{ secrets.ORG_BOT_PRIVATE_KEY }}
+          owner: nimmsel23
+          repositories: backend
+          permission-contents: read
+
       - name: Checkout backend (fuel shared SOT)
         uses: actions/checkout@v4
         with:
           repository: nimmsel23/backend
           ref: dev
           path: backend
-          token: ${{ secrets.SYNC_TOKEN }}
+          token: ${{ steps.backend-token.outputs.token }}
+          persist-credentials: false
 
       - name: Verify backend fuel shared
         run: test -f backend/fuel/src/shared/config/dach.mjs

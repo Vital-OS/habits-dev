@@ -6,8 +6,8 @@
 # Kein relax/skills. generated.js via build:exercise-data (+ coaching-notes),
 # nicht volles build:kb-data.
 #
-# Auslöser: push auf master und workflow_dispatch (automerge.yml) -> baut und deployt live (nur master).
-# Push auf `ci-test/**` -> reiner Build-Test (Nachbarn von dev), KEIN Deploy.
+# Auslöser: push auf master und workflow_dispatch -> baut und deployt live (nur master).
+# Push auf `ci-test/**` -> reiner Build-Test (Nachbarn von master), KEIN Deploy.
 
 name: Live Deploy (Habits master)
 
@@ -35,7 +35,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      NEIGHBOR_REF: ${{ github.ref == 'refs/heads/master' && 'master' || 'dev' }}
+      NEIGHBOR_REF: master
       DO_DEPLOY: ${{ github.ref == 'refs/heads/master' && (github.event_name == 'push' || inputs.deploy) }}
     steps:
       - name: Checkout habits-dev
@@ -50,21 +50,26 @@ jobs:
       - name: Checkout Nachbarn (${{ env.NEIGHBOR_REF }})
         run: |
           set -euo pipefail
-          # fitness-dev wie die anderen Nachbarn auf $NEIGHBOR_REF. Fehlt der Branch
-          # (z. B. dev kurz nach einem Promote-PR gelöscht, 23.11.), auf master ausweichen
-          # statt den Deploy rot zu machen.
-          git clone --depth 1 --branch "$NEIGHBOR_REF" "https://github.com/nimmsel23/fitness-dev.git" fitness-dev \
-            || git clone --depth 1 --branch master "https://github.com/nimmsel23/fitness-dev.git" fitness-dev
+          git clone --depth 1 --branch "$NEIGHBOR_REF" "https://github.com/Vital-OS/fitness-dev.git" fitness-dev
           echo "fitness-dev @ $(git -C fitness-dev rev-parse --short HEAD)"
-          git clone --depth 1 --branch "$NEIGHBOR_REF" "https://github.com/nimmsel23/fuel-dev.git" fuel-dev
+          git clone --depth 1 --branch "$NEIGHBOR_REF" "https://github.com/Vital-OS/fuel-dev.git" fuel-dev
           echo "fuel-dev @ $(git -C fuel-dev rev-parse --short HEAD)"
           # fitness Views SixPack|Plan nur via miniAppSubmodulePlugin (wie journal-dev).
-          git clone --depth 1 --branch "$NEIGHBOR_REF" "https://github.com/nimmsel23/6pack-dev.git" 6pack-dev
+          git clone --depth 1 --branch "$NEIGHBOR_REF" "https://github.com/Vital-OS/6pack-dev.git" 6pack-dev
           echo "6pack-dev @ $(git -C 6pack-dev rev-parse --short HEAD)"
           test -f 6pack-dev/workoutDoc.js
-          git clone --depth 1 --branch "$NEIGHBOR_REF" "https://github.com/nimmsel23/plan-dev.git" plan-dev
+          git clone --depth 1 --branch "$NEIGHBOR_REF" "https://github.com/Vital-OS/plan-dev.git" plan-dev
           echo "plan-dev @ $(git -C plan-dev rev-parse --short HEAD)"
           test -f plan-dev/src/views/Plan/lib/planVersions.js
+
+      - name: App-Token für nimmsel23/backend
+        id: backend-token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ vars.ORG_BOT_APP_ID }}
+          private-key: ${{ secrets.ORG_BOT_PRIVATE_KEY }}
+          owner: nimmsel23
+          repositories: backend
 
       - name: Checkout backend (fuel shared SOT)
         uses: actions/checkout@v4
@@ -72,7 +77,7 @@ jobs:
           repository: nimmsel23/backend
           ref: dev
           path: backend
-          token: ${{ secrets.SYNC_TOKEN }}
+          token: ${{ steps.backend-token.outputs.token }}
 
       - name: Verify backend fuel shared
         run: test -f backend/fuel/src/shared/utils/validation.mjs
