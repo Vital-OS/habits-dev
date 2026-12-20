@@ -15,7 +15,7 @@ Stand 2026-11-30. Trunk-basiert (Entscheid `org/DECISIONS/2026-11-30-trunk-based
 |---|---|---|
 | `master` | Einziger Hauptbranch und Standalone-Prod (siehe `firebase.json`/`.firebaserc`). PRs direkt dagegen. Push startet Check und `Live Deploy (Habits master)`. | — |
 | `codex/` `vibe/` `claude/` `research/` `orch/` | Agenten-Arbeit. PR gegen `master`. Der Org-Bot mergt bei grünen Checks. | ja |
-| `dev` | Liegt noch remote. Nicht benutzen, nicht löschen, nicht neu anlegen. | nein |
+| `dev` | Entfällt (2026-12-20 gelöscht, trunk-basiert vos#187). Nicht neu anlegen. | — |
 | `vitalos` | **Legacy** (darf remote noch existieren) — kein Pin-Ziel mehr | nicht für Shell nutzen |
 
 - Release: PR gegen `master`. Kein Promote `dev → master` (`automerge.yml` liegt still). Preview nur noch als PR-Kanal.
